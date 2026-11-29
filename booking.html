@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Розрахуйте вартість проживання та створіть демонстраційну заявку у «Затишній оселі».">
+  <title>Розрахунок і бронювання — Затишна оселя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: "#FAF6EF",
+            sand: "#F0E8DA",
+            forest: "#3F5E4A",
+            terracotta: "#B4532F",
+            charcoal: "#2B2A26",
+            muted: "#6B655C",
+            danger: "#B3261E",
+            success: "#2E7D4F"
+          },
+          fontFamily: {
+            display: ["Lora", "Georgia", "serif"],
+            sans: ["DM Sans", "Arial", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream font-sans text-charcoal antialiased">
+  <a class="sr-only rounded bg-white p-3 text-forest focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sticky top-0 z-40 border-b border-sand bg-cream/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <a class="flex shrink-0 items-center gap-2 rounded text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta" href="index.html" aria-label="Затишна оселя — головна"><img class="size-11 rounded-xl bg-white object-contain p-0.5" src="assets/images/лого(cozy-home).svg" alt=""><span class="hidden font-display text-lg font-semibold sm:inline">Затишна оселя</span></a>
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Основна навігація">
+        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="index.html">Головна</a>
+        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="rooms.html">Номери</a>
+        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="services.html">Послуги</a>
+        <a class="rounded px-3 py-2 font-semibold text-forest underline decoration-2 underline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="booking.html" aria-current="page">Бронювання</a>
+        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="contacts.html">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a class="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-terracotta px-3 text-sm font-semibold text-white hover:bg-[#963F21] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:px-4" href="booking.html"><span class="hidden sm:inline">Розрахувати вартість</span><span class="sm:hidden">Розрахувати</span><i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i></a>
+        <button class="grid size-11 place-items-center rounded-lg border border-sand text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta md:hidden" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Відкрити або закрити меню"><i data-lucide="menu" class="size-5" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <nav class="border-t border-sand bg-cream px-4 py-3 md:hidden" id="mobile-menu" aria-label="Мобільна навігація" hidden>
+      <ul class="mx-auto grid max-w-7xl gap-1 sm:px-2">
+        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="index.html">Головна</a></li>
+        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="rooms.html">Номери</a></li>
+        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="services.html">Послуги</a></li>
+        <li><a class="block rounded-lg bg-sand px-4 py-3 font-semibold text-forest" href="booking.html" aria-current="page">Бронювання</a></li>
+        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="contacts.html">Контакти</a></li>
+        <li><a class="mt-2 block rounded-lg bg-terracotta px-4 py-3 text-center font-semibold text-white hover:bg-[#963F21]" href="booking.html">Розрахувати вартість</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="mx-auto max-w-7xl px-4 py-10 pb-72 sm:px-6 sm:py-14 md:pb-14 lg:px-8" id="stay-calculator-section" aria-labelledby="booking-title">
+      <header class="mb-9 max-w-3xl">
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-forest">Плануйте зручно</p>
+        <h1 class="mb-4 font-display text-4xl font-semibold sm:text-5xl" id="booking-title">Розрахуйте вартість проживання</h1>
+        <p class="text-lg leading-8 text-muted">Оберіть дати, номер і послуги. Розрахунок оновлюється автоматично; знижка враховується лише на проживання.</p>
+      </header>
+
+      <div class="grid gap-8 lg:grid-cols-[1.4fr_0.8fr] lg:items-start">
+        <form class="grid gap-6 rounded-3xl bg-white p-5 shadow-sm sm:p-8" id="stay-calculator" novalidate>
+          <fieldset class="grid gap-4">
+            <legend class="mb-3 font-display text-2xl font-semibold">Дати та гості</legend>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="checkin">Дата заїзду</label>
+                <input class="min-h-12 w-full rounded-lg border border-sand bg-cream px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="checkin" name="checkin" type="date" required data-validation-name="checkin" aria-describedby="checkin-help checkin-error">
+                <p class="mt-1 text-sm text-muted" id="checkin-help">Заїзд можливий від сьогодні.</p>
+                <p class="mt-1 text-sm text-danger" id="checkin-error" aria-live="polite" hidden></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="checkout">Дата виїзду</label>
+                <input class="min-h-12 w-full rounded-lg border border-sand bg-cream px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="checkout" name="checkout" type="date" required data-validation-name="checkout" aria-describedby="checkout-help checkout-error">
+                <p class="mt-1 text-sm text-muted" id="checkout-help">Виїзд має бути пізніше за заїзд.</p>
+                <p class="mt-1 text-sm text-danger" id="checkout-error" aria-live="polite" hidden></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="guests">Кількість гостей</label>
+                <input class="min-h-12 w-full rounded-lg border border-sand bg-cream px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="guests" name="guests" type="number" min="1" max="5" step="1" value="2" required data-validation-name="guests" aria-describedby="guests-help guests-error">
+                <p class="mt-1 text-sm text-muted" id="guests-help">Вмістимість залежить від категорії номера.</p>
+                <p class="mt-1 text-sm text-danger" id="guests-error" aria-live="polite" hidden></p>
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold" for="room">Категорія номера</label>
+                <select class="min-h-12 w-full rounded-lg border border-sand bg-cream px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="room" name="room" required data-validation-name="room" aria-describedby="room-help room-error">
+                  <option value="standard">Стандарт — 1 800 грн / ніч</option>
+                  <option value="comfort">Комфорт — 2 600 грн / ніч</option>
+                  <option value="lux">Люкс — 3 900 грн / ніч</option>
+                </select>
+                <p class="mt-1 text-sm text-muted" id="room-help">У базову ціну входять 2 гості.</p>
+                <p class="mt-1 text-sm text-danger" id="room-error" aria-live="polite" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grid gap-3">
+            <legend class="mb-2 font-display text-2xl font-semibold">Додаткові послуги</legend>
+            <label class="flex items-start gap-3 rounded-xl border border-sand p-4">
+              <input class="mt-1 size-5 accent-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" id="breakfast" name="breakfast" type="checkbox" data-validation-name="breakfast">
+              <span><span class="block font-semibold">Домашній сніданок</span><span class="text-sm text-muted">250 грн за гостя за ніч</span></span>
+            </label>
+            <label class="flex items-start gap-3 rounded-xl border border-sand p-4">
+              <input class="mt-1 size-5 accent-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" id="parking" name="parking" type="checkbox" data-validation-name="parking">
+              <span><span class="block font-semibold">Паркування</span><span class="text-sm text-muted">100 грн за ніч</span></span>
+            </label>
+            <label class="flex items-start gap-3 rounded-xl border border-sand p-4">
+              <input class="mt-1 size-5 accent-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" id="pet" name="pet" type="checkbox" data-validation-name="pet">
+              <span><span class="block font-semibold">Проживання з твариною</span><span class="text-sm text-muted">300 грн за ніч</span></span>
+            </label>
+            <div class="rounded-xl border border-sand p-4">
+              <div class="flex items-start gap-3">
+                <input class="mt-1 size-5 accent-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" id="bath" name="bath" type="checkbox" data-validation-name="bath">
+                <label class="font-semibold" for="bath">Лазня <span class="block text-sm font-normal text-muted">1 200 грн за сеанс</span></label>
+              </div>
+              <div class="mt-3 max-w-xs">
+                <label class="mb-1 block text-sm font-medium" for="bath-sessions">Кількість сеансів</label>
+                <input class="min-h-11 w-full rounded-lg border border-sand bg-cream px-3 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="bath-sessions" name="bathSessions" type="number" min="1" max="5" step="1" value="1" disabled data-validation-name="bathSessions" aria-describedby="bath-sessions-help bath-sessions-error">
+                <p class="mt-1 text-sm text-muted" id="bath-sessions-help">Від 1 до 5 сеансів.</p>
+                <p class="mt-1 text-sm text-danger" id="bath-sessions-error" aria-live="polite" hidden></p>
+              </div>
+            </div>
+            <label class="flex items-start gap-3 rounded-xl border border-sand p-4">
+              <input class="mt-1 size-5 accent-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" id="transfer" name="transfer" type="checkbox" data-validation-name="transfer">
+              <span><span class="block font-semibold">Трансфер</span><span class="text-sm text-muted">600 грн за бронювання</span></span>
+            </label>
+          </fieldset>
+          <p class="text-sm text-muted">Калькулятор показує орієнтовну суму. Тарифи демонстраційні та не є підтвердженням наявності номера.</p>
+        </form>
+
+        <aside class="fixed inset-x-0 bottom-0 z-30 hidden border-t border-sand bg-cream p-4 shadow-2xl md:sticky md:top-24 md:rounded-2xl md:border md:p-6 md:shadow-sm" id="stay-summary" aria-labelledby="summary-title">
+          <h2 class="mb-2 font-display text-2xl font-semibold" id="summary-title">Попередній розрахунок</h2>
+          <div id="summary-live" aria-live="polite" aria-atomic="true">
+            <p class="mb-4 text-sm text-muted">Ночей: <span class="font-semibold text-charcoal" id="stay-nights">Визначиться після вибору дат</span></p>
+            <dl class="grid gap-2 text-sm sm:grid-cols-2 md:grid-cols-1">
+              <div class="flex justify-between gap-3"><dt>Проживання</dt><dd class="font-semibold" id="summary-lodging">—</dd></div>
+              <div class="flex justify-between gap-3"><dt>Додаткові гості</dt><dd class="font-semibold" id="summary-extra-guests">—</dd></div>
+              <div class="flex justify-between gap-3"><dt>Знижка</dt><dd class="font-semibold text-success" id="summary-discount">—</dd></div>
+              <div class="flex justify-between gap-3"><dt>Послуги</dt><dd class="font-semibold" id="summary-services">—</dd></div>
+            </dl>
+            <div class="mt-4 border-t border-sand pt-4">
+              <p class="text-sm text-muted">Разом</p>
+              <output class="block text-2xl font-bold text-forest" id="summary-total">Заповніть параметри, щоб побачити вартість.</output>
+              <p class="mt-2 text-sm text-muted">За гостя: <span class="font-semibold text-charcoal" id="summary-per-guest">—</span></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bg-sand px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="request-title">
+      <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
+        <div>
+          <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-forest">Наступний крок</p>
+          <h2 class="mb-4 font-display text-3xl font-semibold" id="request-title">Демонстраційна заявка</h2>
+          <p class="leading-7 text-muted">Заповніть контактні дані, щоб побачити приклад підтвердження. Форма не надсилає й не зберігає інформацію.</p>
+        </div>
+        <form class="grid gap-4 rounded-2xl bg-white p-6" id="booking-request" novalidate>
+          <div>
+            <label class="mb-1 block text-sm font-semibold" for="booking-name">Ім’я *</label>
+            <input class="min-h-12 w-full rounded-lg border border-sand bg-cream px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="booking-name" name="name" autocomplete="name" required aria-describedby="booking-name-error">
+            <p class="mt-1 text-sm text-danger" id="booking-name-error" aria-live="polite" hidden></p>
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-semibold" for="booking-phone">Телефон *</label>
+            <input class="min-h-12 w-full rounded-lg border border-sand bg-cream px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="booking-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380501234567" required aria-describedby="booking-phone-error">
+            <p class="mt-1 text-sm text-danger" id="booking-phone-error" aria-live="polite" hidden></p>
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-semibold" for="booking-email">Електронна пошта *</label>
+            <input class="min-h-12 w-full rounded-lg border border-sand bg-cream px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest aria-invalid:border-danger aria-invalid:focus-visible:outline-danger" id="booking-email" name="email" type="email" autocomplete="email" required aria-describedby="booking-email-error">
+            <p class="mt-1 text-sm text-danger" id="booking-email-error" aria-live="polite" hidden></p>
+          </div>
+          <div>
+            <label class="mb-1 block text-sm font-semibold" for="booking-wishes">Побажання <span class="font-normal text-muted">(необов’язково)</span></label>
+            <textarea class="min-h-24 w-full rounded-lg border border-sand bg-cream px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest" id="booking-wishes" name="wishes" rows="3"></textarea>
+          </div>
+          <button class="min-h-12 rounded-lg bg-terracotta px-5 py-3 font-semibold text-white hover:bg-[#963F21] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" type="submit">Переглянути демозаявку</button>
+          <p class="text-sm text-muted" id="booking-request-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-charcoal text-cream">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-labelledby="footer-brand-title">
+          <h2 class="mb-3 font-display text-xl font-semibold" id="footer-brand-title"><a class="rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="index.html">Затишна оселя</a></h2>
+          <p class="max-w-xs text-sm leading-6 text-cream">Заміський відпочинок у теплій атмосфері. Цей сайт і тарифи — демонстраційні.</p>
+        </section>
+        <nav aria-labelledby="footer-nav-title">
+          <h2 class="mb-3 font-semibold" id="footer-nav-title">Сторінки</h2>
+          <ul class="grid gap-2 text-sm text-cream">
+            <li><a class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="rooms.html">Номери</a></li>
+            <li><a class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="services.html">Послуги</a></li>
+            <li><a class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="booking.html">Бронювання</a></li>
+            <li><a class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="contacts.html">Контакти</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-contact-title">
+          <h2 class="mb-3 font-semibold" id="footer-contact-title">Контакти</h2>
+          <address class="grid gap-2 text-sm not-italic text-cream">
+            <a href="tel:+380000000000" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta">+380 00 000 00 00</a>
+            <a href="mailto:hello@zatishna-oselia.ua" class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta">hello@zatishna-oselia.ua</a>
+            <span>Україна · демолокація</span>
+          </address>
+        </section>
+        <section aria-labelledby="footer-hours-title">
+          <h2 class="mb-3 font-semibold" id="footer-hours-title">Час перебування</h2>
+          <p class="text-sm text-cream">Заїзд: з 15:00<br>Виїзд: до 11:00</p>
+          <nav class="mt-3 flex gap-4 text-sm" aria-label="Соціальні мережі">
+            <a class="inline-flex items-center gap-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="camera" class="size-4" aria-hidden="true"></i> Instagram</a>
+            <a class="inline-flex items-center gap-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="share-2" class="size-4" aria-hidden="true"></i> Facebook</a>
+          </nav>
+        </section>
+      </div>
+      <p class="mt-10 border-t border-white/20 pt-5 text-sm text-cream">© 2026 «Затишна оселя». Усі права захищені.</p>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/data.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
