@@ -24,18 +24,6 @@
     apartment: "Апартаменти",
     motel: "Мотель"
   };
-  const placeSelectors = Object.keys(typeLabels)
-    .flatMap((type) => ["node", "way", "relation"].map((elementType) =>
-      `${elementType}["tourism"="${type}"](around:7000,${center.lat},${center.lon});`
-    ))
-    .join("\n");
-  const query = `
-    [out:json][timeout:25];
-    (
-      ${placeSelectors}
-    );
-    out center;
-  `;
   const map = L.map(mapElement).setView([center.lat, center.lon], 12);
   const placeMarkers = L.layerGroup().addTo(map);
   let places = [];
@@ -102,9 +90,7 @@
     status.textContent = "Завантажуємо заклади з OpenStreetMap…";
 
     try {
-      const requestUrl = new URL("https://overpass-api.de/api/interpreter");
-      requestUrl.searchParams.set("data", query);
-      const response = await fetch(requestUrl, {
+      const response = await fetch("/api/places", {
         headers: { Accept: "application/json" }
       });
       if (!response.ok) {
