@@ -1,0 +1,101 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: find js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+
+      - name: Validate HTML and local references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+          errors = []
+
+          class PageCheck(HTMLParser):
+              def __init__(self, page):
+                  super().__init__()
+                  self.page = page
+                  self.h1_count = 0
+
+              def handle_starttag(self, tag, attributes):
+                  attributes = dict(attributes)
+                  if tag == "h1":
+                      self.h1_count += 1
+                  if "style" in attributes:
+                      errors.append(f"{self.page}: inline style attribute found")
+
+                  reference = {
+                      "a": "href",
+                      "img": "src",
+                      "script": "src",
+                      "link": "href",
+                  }.get(tag)
+                  target = attributes.get(reference) if reference else None
+                  if not target or target.startswith("#"):
+                      return
+
+                  parsed = urlsplit(target)
+                  if parsed.scheme or parsed.netloc:
+                      return
+                  local_path = (root / unquote(parsed.path)).resolve()
+                  if not local_path.is_file():
+                      errors.append(f"{self.page}: missing local file {target}")
+
+          pages = sorted(root.glob("*.html"))
+          if not pages:
+              errors.append("No HTML pages found")
+
+          for page in pages:
+              checker = PageCheck(page.name)
+              checker.feed(page.read_text(encoding="utf-8"))
+              if checker.h1_count != 1:
+                  errors.append(f"{page.name}: expected exactly one h1, found {checker.h1_count}")
+
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print(f"Validated {len(pages)} HTML pages.")
+          PY
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel production settings
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build production artifacts
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy production artifacts
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
