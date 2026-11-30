@@ -31,6 +31,10 @@
       }
     };
   </script>
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/main.js"></script>
 </head>
 <body class="bg-cream font-sans text-charcoal antialiased">
   <a class="sr-only rounded bg-white p-3 text-forest focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="#main-content">Перейти до основного вмісту</a>
@@ -41,7 +45,7 @@
         <img class="size-11 rounded-xl bg-white object-contain p-0.5" src="assets/images/лого(cozy-home).svg" alt="">
         <span class="hidden font-display text-lg font-semibold sm:inline">Затишна оселя</span>
       </a>
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Основна навігація">
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Основна навігація">
         <a class="rounded px-3 py-2 font-semibold text-forest underline decoration-2 underline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="index.html" aria-current="page">Головна</a>
         <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="rooms.html">Номери</a>
         <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="services.html">Послуги</a>
@@ -54,12 +58,12 @@
           <span class="sm:hidden">Розрахувати</span>
           <i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i>
         </a>
-        <button class="grid size-11 place-items-center rounded-lg border border-sand text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta md:hidden" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Відкрити або закрити меню">
+        <button class="grid size-11 place-items-center rounded-lg border border-sand text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta lg:hidden" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Відкрити або закрити меню">
           <i data-lucide="menu" class="size-5" aria-hidden="true"></i>
         </button>
       </div>
     </div>
-    <nav class="border-t border-sand bg-cream px-4 py-3 md:hidden" id="mobile-menu" aria-label="Мобільна навігація" hidden>
+    <nav class="border-t border-sand bg-cream px-4 py-3 lg:hidden" id="mobile-menu" aria-label="Мобільна навігація" hidden>
       <ul class="mx-auto grid max-w-7xl gap-1 sm:px-2">
         <li><a class="block rounded-lg bg-sand px-4 py-3 font-semibold text-forest" href="index.html" aria-current="page">Головна</a></li>
         <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="rooms.html">Номери</a></li>
@@ -87,7 +91,7 @@
           </div>
           <p class="mt-5 text-sm text-muted">Без комісій і прихованих платежів. Остаточна ціна до підтвердження заявки.</p>
         </div>
-        <img class="aspect-[16/9] w-full rounded-3xl object-cover shadow-xl" src="assets/images/банер(cozy-home).jpg" alt="Затишна веранда з кріслами та видом на ліс" width="3584" height="2048">
+        <img class="aspect-[16/9] w-full rounded-3xl object-cover shadow-xl" src="assets/images/cozy-home-960.jpg" srcset="assets/images/cozy-home-480.jpg 480w, assets/images/cozy-home-960.jpg 960w, assets/images/cozy-home-1440.jpg 1440w" sizes="(min-width: 1024px) 50vw, 100vw" alt="Затишна веранда з кріслами та видом на ліс" width="1440" height="810" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -259,9 +263,5 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="js/data.js"></script>
-  <script src="js/calculator.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>
