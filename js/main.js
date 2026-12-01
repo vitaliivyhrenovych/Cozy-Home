@@ -42,6 +42,36 @@ function setInlineError(field, errorElement, message) {
   }
 }
 
+function initThemeToggle() {
+  const button = document.querySelector("#theme-toggle");
+  if (!button) {
+    return;
+  }
+
+  function updateButton(isDark) {
+    button.setAttribute("aria-pressed", String(isDark));
+    button.setAttribute(
+      "aria-label",
+      isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему"
+    );
+  }
+
+  const isDark = document.documentElement.classList.contains("dark");
+  updateButton(isDark);
+
+  button.addEventListener("click", () => {
+    const nextIsDark = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", nextIsDark);
+    updateButton(nextIsDark);
+
+    try {
+      localStorage.setItem("cozy-home-theme", nextIsDark ? "dark" : "light");
+    } catch (error) {
+      console.error("Не вдалося зберегти вибрану тему.", error);
+    }
+  });
+}
+
 function initMobileMenu() {
   const button = document.querySelector("#menu-toggle");
   const menu = document.querySelector("#mobile-menu");
@@ -362,6 +392,7 @@ function initContactForm() {
   });
 }
 
+initThemeToggle();
 initMobileMenu();
 initPriceLabels();
 initQuickCalculator();

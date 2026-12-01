@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try {
+      if (localStorage.getItem("cozy-home-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (error) {
+      console.error("Не вдалося прочитати збережену тему.", error);
+    }
+  </script>
   <meta name="description" content="Порівняйте номери «Затишної оселі» за місткістю, зручностями та ціною.">
   <title>Номери — Затишна оселя</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +20,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: "class",
       theme: {
         extend: {
           colors: {
@@ -36,30 +46,34 @@
   <script defer src="js/calculator.js"></script>
   <script defer src="js/main.js"></script>
 </head>
-<body class="bg-cream font-sans text-charcoal antialiased">
-  <a class="sr-only rounded bg-white p-3 text-forest focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="#main-content">Перейти до основного вмісту</a>
-  <header class="sticky top-0 z-40 border-b border-sand bg-cream/95 backdrop-blur">
+<body class="bg-cream dark:bg-gray-950 font-sans text-charcoal dark:text-gray-100 antialiased dark:[color-scheme:dark]">
+  <a class="sr-only rounded bg-white dark:bg-gray-900 p-3 text-forest dark:text-emerald-300 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="#main-content">Перейти до основного вмісту</a>
+  <header class="sticky top-0 z-40 border-b border-sand dark:border-gray-700 bg-cream/95 dark:bg-gray-900/95 backdrop-blur">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-      <a class="flex shrink-0 items-center gap-2 rounded text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta" href="index.html" aria-label="Затишна оселя — головна"><img class="size-11 rounded-xl bg-white object-contain p-0.5" src="assets/images/лого(cozy-home).svg" alt=""><span class="hidden font-display text-lg font-semibold sm:inline">Затишна оселя</span></a>
+      <a class="flex shrink-0 items-center gap-2 rounded text-forest dark:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta" href="index.html" aria-label="Затишна оселя — головна"><img class="size-11 rounded-xl bg-white dark:bg-gray-900 object-contain p-0.5" src="assets/images/лого(cozy-home).svg" alt=""><span class="hidden font-display text-lg font-semibold sm:inline">Затишна оселя</span></a>
       <nav class="hidden items-center gap-1 lg:flex" aria-label="Основна навігація">
-        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="index.html">Головна</a>
-        <a class="rounded px-3 py-2 font-semibold text-forest underline decoration-2 underline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="rooms.html" aria-current="page">Номери</a>
-        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="services.html">Послуги</a>
-        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="booking.html">Бронювання</a>
-        <a class="rounded px-3 py-2 text-muted hover:text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="contacts.html">Контакти</a>
+        <a class="rounded px-3 py-2 text-muted dark:text-gray-300 hover:text-forest dark:hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="index.html">Головна</a>
+        <a class="rounded px-3 py-2 font-semibold text-forest dark:text-emerald-300 underline decoration-2 underline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="rooms.html" aria-current="page">Номери</a>
+        <a class="rounded px-3 py-2 text-muted dark:text-gray-300 hover:text-forest dark:hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="services.html">Послуги</a>
+        <a class="rounded px-3 py-2 text-muted dark:text-gray-300 hover:text-forest dark:hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="booking.html">Бронювання</a>
+        <a class="rounded px-3 py-2 text-muted dark:text-gray-300 hover:text-forest dark:hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta" href="contacts.html">Контакти</a>
       </nav>
       <div class="flex items-center gap-2">
-        <a class="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-terracotta px-3 text-sm font-semibold text-white hover:bg-[#963F21] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:px-4" href="booking.html"><span class="hidden sm:inline">Розрахувати вартість</span><span class="sm:hidden">Розрахувати</span><i data-lucide="arrow-right" class="size-4" aria-hidden="true"></i></a>
-        <button class="grid size-11 place-items-center rounded-lg border border-sand text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta lg:hidden" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Відкрити або закрити меню"><i data-lucide="menu" class="size-5" aria-hidden="true"></i></button>
+        <button class="grid size-11 shrink-0 place-items-center rounded-lg border border-sand text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta dark:border-gray-600 dark:text-amber-300" id="theme-toggle" type="button" aria-label="Увімкнути темну тему" aria-pressed="false" title="Перемкнути тему оформлення">
+          <i data-lucide="moon" class="size-5 dark:hidden" aria-hidden="true"></i>
+          <i data-lucide="sun" class="hidden size-5 dark:block" aria-hidden="true"></i>
+        </button>
+        <a class="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-terracotta px-3 text-sm font-semibold text-white hover:bg-[#963F21] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:px-4" href="booking.html"><span class="hidden sm:inline">Розрахувати вартість</span><span class="sm:hidden">Розрахувати</span><i data-lucide="arrow-right" class="hidden size-4 sm:block" aria-hidden="true"></i></a>
+        <button class="grid size-11 place-items-center rounded-lg border border-sand dark:border-gray-700 text-forest dark:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta lg:hidden" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Відкрити або закрити меню"><i data-lucide="menu" class="size-5" aria-hidden="true"></i></button>
       </div>
     </div>
-    <nav class="border-t border-sand bg-cream px-4 py-3 lg:hidden" id="mobile-menu" aria-label="Мобільна навігація" hidden>
+    <nav class="border-t border-sand dark:border-gray-700 bg-cream dark:bg-gray-950 px-4 py-3 lg:hidden" id="mobile-menu" aria-label="Мобільна навігація" hidden>
       <ul class="mx-auto grid max-w-7xl gap-1 sm:px-2">
-        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="index.html">Головна</a></li>
-        <li><a class="block rounded-lg bg-sand px-4 py-3 font-semibold text-forest" href="rooms.html" aria-current="page">Номери</a></li>
-        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="services.html">Послуги</a></li>
-        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="booking.html">Бронювання</a></li>
-        <li><a class="block rounded-lg px-4 py-3 text-muted hover:bg-sand hover:text-forest" href="contacts.html">Контакти</a></li>
+        <li><a class="block rounded-lg px-4 py-3 text-muted dark:text-gray-300 hover:bg-sand dark:hover:bg-gray-700 hover:text-forest dark:hover:text-emerald-200" href="index.html">Головна</a></li>
+        <li><a class="block rounded-lg bg-sand dark:bg-gray-800 px-4 py-3 font-semibold text-forest dark:text-emerald-300" href="rooms.html" aria-current="page">Номери</a></li>
+        <li><a class="block rounded-lg px-4 py-3 text-muted dark:text-gray-300 hover:bg-sand dark:hover:bg-gray-700 hover:text-forest dark:hover:text-emerald-200" href="services.html">Послуги</a></li>
+        <li><a class="block rounded-lg px-4 py-3 text-muted dark:text-gray-300 hover:bg-sand dark:hover:bg-gray-700 hover:text-forest dark:hover:text-emerald-200" href="booking.html">Бронювання</a></li>
+        <li><a class="block rounded-lg px-4 py-3 text-muted dark:text-gray-300 hover:bg-sand dark:hover:bg-gray-700 hover:text-forest dark:hover:text-emerald-200" href="contacts.html">Контакти</a></li>
         <li><a class="mt-2 block rounded-lg bg-terracotta px-4 py-3 text-center font-semibold text-white hover:bg-[#963F21]" href="booking.html">Розрахувати вартість</a></li>
       </ul>
     </nav>
@@ -68,15 +82,15 @@
   <main id="main-content">
     <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <header class="mb-10 max-w-3xl">
-        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-forest">Простір для кожної подорожі</p>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-forest dark:text-emerald-300">Простір для кожної подорожі</p>
         <h1 class="mb-4 font-display text-4xl font-semibold sm:text-5xl">Номери для спокійного відпочинку</h1>
-        <p class="text-lg leading-8 text-muted">Оберіть категорію за кількістю гостей і бажаним рівнем простору. Усі ціни на сайті демонстраційні.</p>
+        <p class="text-lg leading-8 text-muted dark:text-gray-300">Оберіть категорію за кількістю гостей і бажаним рівнем простору. Усі ціни на сайті демонстраційні.</p>
       </header>
 
       <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div class="w-full sm:max-w-xs">
           <label class="mb-2 block font-semibold" for="guest-filter">Кількість гостей</label>
-          <select class="min-h-12 w-full rounded-lg border border-sand bg-white px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest" id="guest-filter">
+          <select class="min-h-12 w-full rounded-lg border border-sand dark:border-gray-700 bg-white dark:bg-gray-900 px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest dark:focus-visible:outline-emerald-300" id="guest-filter">
             <option value="all">Усі категорії</option>
             <option value="1">1 гість</option>
             <option value="2">2 гості</option>
@@ -85,70 +99,70 @@
             <option value="5">5 гостей</option>
           </select>
         </div>
-        <p class="text-sm text-muted" id="room-filter-status" role="status" aria-live="polite">Показано категорій: 3.</p>
+        <p class="text-sm text-muted dark:text-gray-300" id="room-filter-status" role="status" aria-live="polite">Показано категорій: 3.</p>
       </div>
 
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <article class="overflow-hidden rounded-2xl bg-white shadow-sm" data-room-card data-max-guests="3">
+        <article class="overflow-hidden rounded-2xl bg-white dark:bg-gray-900 shadow-sm" data-room-card data-max-guests="3">
           <img class="aspect-[4/3] w-full object-cover" src="https://placehold.co/800x600/F0E8DA/3F5E4A?text=Standard" alt="Номер Стандарт із великим ліжком і природним освітленням" width="800" height="600">
           <div class="p-6">
-            <div class="mb-3 flex items-start justify-between gap-3"><h2 class="font-display text-2xl font-semibold">Стандарт</h2><span class="rounded-full bg-sand px-3 py-1 text-sm text-forest">до 3 гостей</span></div>
-            <p class="mb-4 text-muted">Затишна кімната для пари або невеликої родини.</p>
-            <ul class="mb-5 flex flex-wrap gap-2 text-sm text-muted" aria-label="Зручності">
-              <li class="inline-flex items-center gap-1"><i data-lucide="wifi" class="size-4 text-forest" aria-hidden="true"></i> Wi-Fi</li>
-              <li class="inline-flex items-center gap-1"><i data-lucide="bed-double" class="size-4 text-forest" aria-hidden="true"></i> Ліжко</li>
-              <li class="inline-flex items-center gap-1"><i data-lucide="coffee" class="size-4 text-forest" aria-hidden="true"></i> Чайник</li>
+            <div class="mb-3 flex items-start justify-between gap-3"><h2 class="font-display text-2xl font-semibold">Стандарт</h2><span class="rounded-full bg-sand dark:bg-gray-800 px-3 py-1 text-sm text-forest dark:text-emerald-300">до 3 гостей</span></div>
+            <p class="mb-4 text-muted dark:text-gray-300">Затишна кімната для пари або невеликої родини.</p>
+            <ul class="mb-5 flex flex-wrap gap-2 text-sm text-muted dark:text-gray-300" aria-label="Зручності">
+              <li class="inline-flex items-center gap-1"><i data-lucide="wifi" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Wi-Fi</li>
+              <li class="inline-flex items-center gap-1"><i data-lucide="bed-double" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Ліжко</li>
+              <li class="inline-flex items-center gap-1"><i data-lucide="coffee" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Чайник</li>
             </ul>
-            <p class="mb-5 text-muted">Від <span class="font-bold text-charcoal" data-room-price="standard">1 800 грн</span> / ніч</p>
+            <p class="mb-5 text-muted dark:text-gray-300">Від <span class="font-bold text-charcoal dark:text-gray-100" data-room-price="standard">1 800 грн</span> / ніч</p>
             <a class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-forest px-4 py-2 font-semibold text-white hover:bg-[#314A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" href="booking.html?room=standard">Обрати</a>
           </div>
         </article>
-        <article class="overflow-hidden rounded-2xl bg-white shadow-sm" data-room-card data-max-guests="4">
+        <article class="overflow-hidden rounded-2xl bg-white dark:bg-gray-900 shadow-sm" data-room-card data-max-guests="4">
           <img class="aspect-[4/3] w-full object-cover" src="https://placehold.co/800x600/F0E8DA/3F5E4A?text=Comfort" alt="Номер Комфорт із ліжком і окремою зоною відпочинку" width="800" height="600" loading="lazy">
           <div class="p-6">
-            <div class="mb-3 flex items-start justify-between gap-3"><h2 class="font-display text-2xl font-semibold">Комфорт</h2><span class="rounded-full bg-sand px-3 py-1 text-sm text-forest">до 4 гостей</span></div>
-            <p class="mb-4 text-muted">Більше простору для відпочинку з дітьми чи друзями.</p>
-            <ul class="mb-5 flex flex-wrap gap-2 text-sm text-muted" aria-label="Зручності">
-              <li class="inline-flex items-center gap-1"><i data-lucide="wifi" class="size-4 text-forest" aria-hidden="true"></i> Wi-Fi</li>
-              <li class="inline-flex items-center gap-1"><i data-lucide="tv" class="size-4 text-forest" aria-hidden="true"></i> Телевізор</li>
-              <li class="inline-flex items-center gap-1"><i data-lucide="coffee" class="size-4 text-forest" aria-hidden="true"></i> Чайник</li>
+            <div class="mb-3 flex items-start justify-between gap-3"><h2 class="font-display text-2xl font-semibold">Комфорт</h2><span class="rounded-full bg-sand dark:bg-gray-800 px-3 py-1 text-sm text-forest dark:text-emerald-300">до 4 гостей</span></div>
+            <p class="mb-4 text-muted dark:text-gray-300">Більше простору для відпочинку з дітьми чи друзями.</p>
+            <ul class="mb-5 flex flex-wrap gap-2 text-sm text-muted dark:text-gray-300" aria-label="Зручності">
+              <li class="inline-flex items-center gap-1"><i data-lucide="wifi" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Wi-Fi</li>
+              <li class="inline-flex items-center gap-1"><i data-lucide="tv" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Телевізор</li>
+              <li class="inline-flex items-center gap-1"><i data-lucide="coffee" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Чайник</li>
             </ul>
-            <p class="mb-5 text-muted">Від <span class="font-bold text-charcoal" data-room-price="comfort">2 600 грн</span> / ніч</p>
+            <p class="mb-5 text-muted dark:text-gray-300">Від <span class="font-bold text-charcoal dark:text-gray-100" data-room-price="comfort">2 600 грн</span> / ніч</p>
             <a class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-forest px-4 py-2 font-semibold text-white hover:bg-[#314A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" href="booking.html?room=comfort">Обрати</a>
           </div>
         </article>
-        <article class="overflow-hidden rounded-2xl bg-white shadow-sm md:col-span-2 lg:col-span-1" data-room-card data-max-guests="5">
+        <article class="overflow-hidden rounded-2xl bg-white dark:bg-gray-900 shadow-sm md:col-span-2 lg:col-span-1" data-room-card data-max-guests="5">
           <img class="aspect-[4/3] w-full object-cover" src="https://placehold.co/800x600/F0E8DA/3F5E4A?text=Lux" alt="Просторий номер Люкс у теплих природних відтінках" width="800" height="600" loading="lazy">
           <div class="p-6">
-            <div class="mb-3 flex items-start justify-between gap-3"><h2 class="font-display text-2xl font-semibold">Люкс</h2><span class="rounded-full bg-sand px-3 py-1 text-sm text-forest">до 5 гостей</span></div>
-            <p class="mb-4 text-muted">Просторий варіант для особливих нагод і компаній.</p>
-            <ul class="mb-5 flex flex-wrap gap-2 text-sm text-muted" aria-label="Зручності">
-              <li class="inline-flex items-center gap-1"><i data-lucide="wifi" class="size-4 text-forest" aria-hidden="true"></i> Wi-Fi</li>
-              <li class="inline-flex items-center gap-1"><i data-lucide="armchair" class="size-4 text-forest" aria-hidden="true"></i> Зона відпочинку</li>
-              <li class="inline-flex items-center gap-1"><i data-lucide="coffee" class="size-4 text-forest" aria-hidden="true"></i> Чайник</li>
+            <div class="mb-3 flex items-start justify-between gap-3"><h2 class="font-display text-2xl font-semibold">Люкс</h2><span class="rounded-full bg-sand dark:bg-gray-800 px-3 py-1 text-sm text-forest dark:text-emerald-300">до 5 гостей</span></div>
+            <p class="mb-4 text-muted dark:text-gray-300">Просторий варіант для особливих нагод і компаній.</p>
+            <ul class="mb-5 flex flex-wrap gap-2 text-sm text-muted dark:text-gray-300" aria-label="Зручності">
+              <li class="inline-flex items-center gap-1"><i data-lucide="wifi" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Wi-Fi</li>
+              <li class="inline-flex items-center gap-1"><i data-lucide="armchair" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Зона відпочинку</li>
+              <li class="inline-flex items-center gap-1"><i data-lucide="coffee" class="size-4 text-forest dark:text-emerald-300" aria-hidden="true"></i> Чайник</li>
             </ul>
-            <p class="mb-5 text-muted">Від <span class="font-bold text-charcoal" data-room-price="lux">3 900 грн</span> / ніч</p>
+            <p class="mb-5 text-muted dark:text-gray-300">Від <span class="font-bold text-charcoal dark:text-gray-100" data-room-price="lux">3 900 грн</span> / ніч</p>
             <a class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-forest px-4 py-2 font-semibold text-white hover:bg-[#314A3A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta" href="booking.html?room=lux">Обрати</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="bg-sand px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="compare-title">
+    <section class="bg-sand dark:bg-gray-800 px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="compare-title">
       <div class="mx-auto max-w-7xl">
         <h2 class="mb-6 font-display text-3xl font-semibold" id="compare-title">Порівняння номерів</h2>
-        <div class="overflow-x-auto rounded-2xl bg-white">
+        <div class="overflow-x-auto rounded-2xl bg-white dark:bg-gray-900">
           <table class="w-full min-w-[640px] border-collapse text-left">
             <caption class="sr-only">Порівняння цін і місткості категорій номерів</caption>
             <thead class="bg-forest text-white"><tr><th class="p-4" scope="col">Категорія</th><th class="p-4" scope="col">Гостей максимум</th><th class="p-4" scope="col">Ціна за ніч</th><th class="p-4" scope="col">Базове розміщення</th></tr></thead>
-            <tbody class="divide-y divide-sand">
+            <tbody class="divide-y divide-sand dark:divide-gray-700">
               <tr><th class="p-4 font-semibold" scope="row">Стандарт</th><td class="p-4">3</td><td class="p-4" data-room-price="standard">1 800 грн</td><td class="p-4">2 гості</td></tr>
               <tr><th class="p-4 font-semibold" scope="row">Комфорт</th><td class="p-4">4</td><td class="p-4" data-room-price="comfort">2 600 грн</td><td class="p-4">2 гості</td></tr>
               <tr><th class="p-4 font-semibold" scope="row">Люкс</th><td class="p-4">5</td><td class="p-4" data-room-price="lux">3 900 грн</td><td class="p-4">2 гості</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="mt-3 text-sm text-muted">Додатковий гість — 400 грн за ніч. Ціни демонстраційні.</p>
+        <p class="mt-3 text-sm text-muted dark:text-gray-300">Додатковий гість — 400 грн за ніч. Ціни демонстраційні.</p>
       </div>
     </section>
 
@@ -158,7 +172,7 @@
     </section>
   </main>
 
-  <footer class="bg-charcoal text-cream">
+  <footer class="bg-charcoal text-cream dark:bg-gray-900 dark:text-gray-100">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div class="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">
         <section aria-labelledby="footer-brand-title">
